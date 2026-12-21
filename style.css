@@ -5,6 +5,10 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: 'Poppins', sans-serif;
     background: #F7F7F7;
@@ -87,19 +91,155 @@ body {
 
 /* BUTTON */
 .btn {
-    display: inline-flex;        /* keeps button only as wide as the text */
+    display: inline-flex;
     justify-content: center;
     align-items: center;
-    padding: 10px 20px;          /* smaller padding = smaller button */
+    padding: 10px 20px;
     background: white;
     border-radius: 30px;
     color: #444;
     text-decoration: none;
     font-weight: bold;
     text-align: center;
-    margin-top: 15px;            /* optional spacing */
+    margin-top: 15px;
+    transition: 0.3s ease;
 }
 
+.btn:hover {
+    background: #7A4BA0;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* SHARED SECTIONS (experience, featured projects, awards) */
+.section {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 60px 20px 20px;
+}
+
+.section h2 {
+    text-align: center;
+    color: #7A4BA0;
+    font-size: 2rem;
+    margin-bottom: 30px;
+}
+
+/* EXPERIENCE */
+.exp-card {
+    background: white;
+    border-radius: 18px;
+    padding: 25px 28px;
+    border-left: 8px solid #E8D9FF;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.exp-head {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+}
+
+.exp-head h3 {
+    color: #333;
+    font-size: 1.15rem;
+}
+
+.exp-date {
+    color: #7A4BA0;
+    font-weight: 600;
+}
+
+.exp-org {
+    color: #666;
+    margin: 4px 0 12px;
+}
+
+.exp-card ul {
+    padding-left: 20px;
+    line-height: 1.6;
+}
+
+.exp-card li {
+    margin-bottom: 6px;
+}
+
+/* FEATURED PROJECTS */
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 25px;
+}
+
+.feature-card {
+    background: #E8D9FF;
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+.feature-card h3 {
+    color: #4b2a6b;
+    font-size: 1.2rem;
+}
+
+.feature-tech {
+    font-size: 0.88rem;
+    color: #7A4BA0;
+    font-weight: 600;
+}
+
+.feature-card p {
+    line-height: 1.55;
+    font-size: 0.95rem;
+}
+
+.feature-links {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.feature-links a {
+    background: white;
+    color: #333;
+    text-decoration: none;
+    padding: 7px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: 0.3s ease;
+}
+
+.feature-links a:hover {
+    background: #7A4BA0;
+    color: white;
+}
+
+.see-all {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.see-all .btn {
+    background: #E8D9FF;
+}
 
 /* SKILLS */
 .skills {
@@ -137,7 +277,40 @@ body {
     transition: 0.3s ease;
 }
 
+/* AWARDS */
+.award-list {
+    list-style: none;
+    display: grid;
+    gap: 14px;
+}
+
+.award-list li {
+    background: white;
+    border-radius: 14px;
+    padding: 14px 20px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.07);
+    border-left: 6px solid #A7D8FF;
+}
+
+.award-list strong {
+    color: #7A4BA0;
+}
+
 /* CONTACT */
+.contact {
+    text-align: center;
+    padding: 40px 20px 60px;
+}
+
+.contact h2 {
+    color: #7A4BA0;
+    font-size: 2rem;
+}
+
+.contact-note {
+    margin-top: 10px;
+}
+
 .contact-icons {
     display: flex;
     justify-content: center;
@@ -176,19 +349,29 @@ footer {
 
     /* NAVBAR stays horizontal */
     .navbar {
-        flex-direction: row;      /* keep in one line */
+        flex-direction: row;
         justify-content: space-between;
         padding: 10px 20px;
     }
 
     .nav-links {
-        flex-direction: row;      /* keep links in one row */
-        gap: 15px;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .nav-links a {
+        padding: 6px 8px;
+        font-size: 0.85rem;
+    }
+
+    .nav-logo {
+        font-size: 1.3rem;
     }
 
     /* CONTACT stays horizontal */
     .contact-icons {
-        flex-direction: row;      /* keep icons in one line */
+        flex-direction: row;
         justify-content: center;
         gap: 20px;
     }
@@ -201,36 +384,39 @@ footer {
     .section-title {
         font-size: 2rem;
     }
-    /* HERO  */
+
+    /* HERO */
     .hero {
-        flex-direction: column;      /* stack image + text */
-        text-align: center;          /* center everything */
+        flex-direction: column;
+        text-align: center;
         padding: 30px 20px;
         gap: 20px;
     }
 
     .hero-text {
-        width: 100%;                 /* stop the 50% width issue */
+        width: 100%;
         text-align: center;
         display: flex;
         flex-direction: column;
-        gap: 15px;                   /* clean spacing */
+        gap: 15px;
     }
 
     .hero-text p {
         text-align: left;
         line-height: 1.5;
-        padding: 0 10px;             /* prevents text touching edges */
+        padding: 0 10px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
     }
 
     .hero-img img {
         width: 200px;
         height: 200px;
     }
+
+    .exp-head {
+        flex-direction: column;
+    }
 }
-
-  
-
-
-
-
