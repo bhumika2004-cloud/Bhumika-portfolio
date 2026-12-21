@@ -6,7 +6,7 @@ My personal portfolio website, where I share my projects, skills, and resume.
 
 ## About me
 
-I'm a Computer Science student at East Central University (Ada, Oklahoma) with a minor in Information Systems, a 3.63 GPA, and an expected graduation of December 2027. I'm looking for software engineering and data analytics internships, and I build projects with Python, SQL, and the web.
+I'm a Computer Science student at East Central University (Ada, Oklahoma) with a minor in Information Systems, a 3.535 GPA, and an expected graduation of December 2027. I'm looking for software engineering and data analytics internships, and I build projects with Python, SQL, and the web.
 
 ## What's on the site
 
